@@ -1,0 +1,17 @@
+services:
+  brik-voice:
+    build: .
+    image: brik-voice:local
+    ports:
+      - "3000:3000"
+    environment:
+      # Optional. Without a key the app works fully; only the AI fallback is off.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      BRIK_AI_MODEL: ${BRIK_AI_MODEL:-}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
